@@ -1,0 +1,19 @@
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Pytest cache
+.pytest_cache/
+
+# Test execution artifacts
+test-results/
+playwright-report/
+
+# Environment variables and secrets
+.env
+
+# macOS files
+.DS_Store
