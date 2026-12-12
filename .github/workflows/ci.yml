@@ -15,10 +15,10 @@ jobs:
 
     steps:
       - name: Checkout test automation repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout application repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: robertMartin123/robert-web-app
           path: robert_web_app
