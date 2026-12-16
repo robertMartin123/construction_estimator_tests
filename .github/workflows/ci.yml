@@ -12,6 +12,11 @@ jobs:
     test:
         name: Run Playwright and API Tests
         runs-on: ubuntu-latest
+        env:
+            ADMIN_USERNAME: ci_admin
+            ADMIN_PASSWORD: ci_test_password_2026
+            SESSION_SECRET_KEY: ci_session_secret_for_testing_only
+            BASE_URL: http://127.0.0.1:8000
 
         steps:
             - name: Checkout test automation repository
