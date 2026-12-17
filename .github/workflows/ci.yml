@@ -46,7 +46,21 @@ jobs:
               run: |
                   nohup python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 > /tmp/uvicorn.log 2>&1 &
 
-            - name: Start FastAPI application
-              working-directory: robert_web_app
+            - name: Wait for FastAPI application to become ready
               run: |
-                  nohup python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 > /tmp/uvicorn.log 2>&1 &
+                  for attempt in {1..30}; do
+                      if curl --silent --fail "$BASE_URL/me" > /dev/null; then
+                          echo "FastAPI application is ready."
+                          exit 0
+                      fi
+
+                      echo "Waiting for FastAPI... attempt $attempt/30"
+                      sleep 1
+                  done
+
+                  echo "FastAPI failed to become ready. Uvicorn log:"
+                  cat /tmp/uvicorn.log
+                  exit 1
+
+            - name: Run automated tests with Pytest
+              run: python -m pytest
