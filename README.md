@@ -131,6 +131,8 @@ Run with verbose output:
 pytest -v
 ```
 
+
+
 ## Application Under Test
 
 The application is maintained in a separate repository:
@@ -144,3 +146,7 @@ The test framework communicates with the application through its configured base
 Pytest provides test discovery, execution and reporting in the terminal.
 
 Playwright handles browser automation and synchronization for UI tests, while Requests is used for direct HTTP API testing.
+
+## Continuous Integration
+
+Automated UI and API tests are executed through GitHub Actions on every push to `main` and pull request targeting `main`.
