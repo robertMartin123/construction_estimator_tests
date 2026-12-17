@@ -49,7 +49,7 @@ jobs:
             - name: Wait for FastAPI application to become ready
               run: |
                   for attempt in {1..30}; do
-                      if curl --silent --fail "$BASE_URL/me" > /dev/null; then
+                      if curl --silent --fail "$BASE_URL/docs" > /dev/null; then
                           echo "FastAPI application is ready."
                           exit 0
                       fi
