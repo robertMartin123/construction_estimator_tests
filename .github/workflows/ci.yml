@@ -45,3 +45,8 @@ jobs:
               working-directory: robert_web_app
               run: |
                   nohup python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 > /tmp/uvicorn.log 2>&1 &
+
+            - name: Start FastAPI application
+              working-directory: robert_web_app
+              run: |
+                  nohup python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 > /tmp/uvicorn.log 2>&1 &
