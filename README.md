@@ -1,5 +1,7 @@
 # Construction Estimator – Test Automation Framework
 
+[![Construction Estimator CI](https://github.com/robertMartin123/construction_estimator_tests/actions/workflows/ci.yml/badge.svg)](https://github.com/robertMartin123/construction_estimator_tests/actions/workflows/ci.yml)
+
 ## Overview
 
 This repository contains an independent test automation framework for the Construction Estimator application.
