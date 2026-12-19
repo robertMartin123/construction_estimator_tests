@@ -17,6 +17,7 @@ jobs:
             ADMIN_PASSWORD: ci_test_password_2026
             SESSION_SECRET_KEY: ci_session_secret_for_testing_only
             BASE_URL: http://127.0.0.1:8000
+            DATABASE_PATH: test_construction.db
 
         steps:
             - name: Checkout test automation repository
