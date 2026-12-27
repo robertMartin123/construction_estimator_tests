@@ -42,6 +42,11 @@ jobs:
             - name: Install Playwright Chromium browser
               run: python -m playwright install --with-deps chromium
 
+            - name: Debug database configuration
+              run: |
+                echo "DATABASE_PATH=$DATABASE_PATH"
+                echo "Working directory: $(pwd)"
+                ls -l robert_web_app/test_construction.db || true       
             - name: Start FastAPI application
               working-directory: robert_web_app
               run: |
