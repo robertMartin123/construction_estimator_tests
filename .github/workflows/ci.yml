@@ -42,13 +42,6 @@ jobs:
             - name: Install Playwright Chromium browser
               run: python -m playwright install --with-deps chromium
 
-            - name: Debug database configuration
-              run: |
-                echo "DATABASE_PATH=$DATABASE_PATH"
-                echo "Working directory: $(pwd)"
-                ls -l robert_web_app/test_construction.db || true 
-                ls -la
-                ls -la robert_web_app || true      
             - name: Start FastAPI application
               working-directory: robert_web_app
               run: |
@@ -69,10 +62,6 @@ jobs:
                   echo "FastAPI failed to become ready. Uvicorn log:"
                   cat /tmp/uvicorn.log
                   exit 1
-            - name: Show FastAPI startup log
-              run: 
-                  cat /tmp/uvicorn.log
-            - name: Show FastAPI startup log
-              run: cat /tmp/uvicorn.log
+
             - name: Run automated tests with Pytest
               run: python -m pytest
