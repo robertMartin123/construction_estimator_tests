@@ -69,6 +69,10 @@ jobs:
                   echo "FastAPI failed to become ready. Uvicorn log:"
                   cat /tmp/uvicorn.log
                   exit 1
-
+            - name: Show FastAPI startup log
+              run: 
+                  cat /tmp/uvicorn.log
+            - name: Show FastAPI startup log
+              run: cat /tmp/uvicorn.log
             - name: Run automated tests with Pytest
               run: python -m pytest
